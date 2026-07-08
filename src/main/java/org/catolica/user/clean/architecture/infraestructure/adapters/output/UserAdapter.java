@@ -5,6 +5,8 @@ import org.catolica.user.clean.architecture.domain.model.User;
 import org.catolica.user.clean.architecture.infraestructure.adapters.output.mapper.UserEntityMapper;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class UserAdapter implements UserPort {
 
@@ -22,5 +24,12 @@ public class UserAdapter implements UserPort {
         UserEntity userEntity = repository.save(
                 UserEntityMapper.INSTANCE.toUserEntity(user));
         return UserEntityMapper.INSTANCE.toUser(userEntity);
+    }
+
+    @Override
+    public List<User> findAll() {
+        List<UserEntity> userEntities = repository.findAll();
+        return userEntities.stream().map(UserEntityMapper.INSTANCE::toUser).toList();
+
     }
 }

@@ -3,7 +3,10 @@ package org.catolica.user.clean.architecture.application.usecase;
 import org.catolica.user.clean.architecture.application.ports.input.IUserUseCase;
 import org.catolica.user.clean.architecture.application.ports.output.UserPort;
 import org.catolica.user.clean.architecture.domain.model.User;
+import org.catolica.user.clean.architecture.domain.service.UserService;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 @Component
 public class UserUseCaseImpl implements IUserUseCase {
@@ -17,5 +20,12 @@ public class UserUseCaseImpl implements IUserUseCase {
     @Override
     public User create(User user) {
         return userPort.create(user);
+    }
+
+    @Override
+    public List<User> filterByLastName(String lastName) {
+        List<User> users=userPort.findAll();
+        List<User> usersFilter=UserService.filterByLastName(users, lastName);
+        return usersFilter;
     }
 }
